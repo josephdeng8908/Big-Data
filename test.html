@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统功能测试页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .test-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-section h2 {
+            color: #667eea;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin: 5px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .display-text {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 50px;
+            border: 2px solid #e0e0e0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .counter {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+            transition: color 0.3s ease;
+        }
+
+        .animated-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            margin: 20px auto;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .animated-box.rotate {
+            transform: rotate(360deg) scale(1.2);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4caf50;
+            animation: pulse 2s infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .status-text {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            color: #4caf50;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 60px;
+            border-radius: 8px;
+            margin-top: 15px;
+            transition: background-color 0.5s ease;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .button {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 系统功能测试页面</h1>
+        
+        <div class="status-text">
+            <span class="status-indicator"></span>
+            系统运行正常
+        </div>
+
+        <!-- 测试1: 计数器 -->
+        <div class="test-section">
+            <h2>📊 计数器测试</h2>
+            <div class="counter" id="counter">0</div>
+            <div class="button-group">
+                <button class="button" onclick="incrementCounter()">增加</button>
+                <button class="button" onclick="decrementCounter()">减少</button>
+                <button class="button" onclick="resetCounter()">重置</button>
+            </div>
+        </div>
+
+        <!-- 测试2: 文本交互 -->
+        <div class="test-section">
+            <h2>✏️ 文本交互测试</h2>
+            <div class="input-group">
+                <input type="text" id="textInput" class="input-field" placeholder="输入一些文本...">
+                <button class="button" onclick="displayText()">显示</button>
+            </div>
+            <div class="display-text" id="displayText">您输入的文本将显示在这里</div>
+        </div>
+
+        <!-- 测试3: 动画测试 -->
+        <div class="test-section">
+            <h2>🎨 动画测试</h2>
+            <div class="animated-box" id="animatedBox" onclick="triggerAnimation()"></div>
+            <div style="text-align: center; color: #666;">点击方块触发动画</div>
+        </div>
+
+        <!-- 测试4: 颜色变化 -->
+        <div class="test-section">
+            <h2>🌈 颜色变化测试</h2>
+            <div class="button-group">
+                <button class="button" onclick="changeColor('red')">红色</button>
+                <button class="button" onclick="changeColor('blue')">蓝色</button>
+                <button class="button" onclick="changeColor('green')">绿色</button>
+                <button class="button" onclick="randomColor()">随机</button>
+            </div>
+            <div class="color-box" id="colorBox" style="background-color: #667eea;"></div>
+        </div>
+
+        <!-- 测试5: 时间显示 -->
+        <div class="test-section">
+            <h2>🕐 实时时钟</h2>
+            <div class="display-text" id="clock" style="text-align: center; font-size: 24px; font-weight: bold;"></div>
+        </div>
+    </div>
+
+    <script>
+        // 计数器功能
+        let count = 0;
+
+        function incrementCounter() {
+            count++;
+            updateCounter();
+        }
+
+        function decrementCounter() {
+            count--;
+            updateCounter();
+        }
+
+        function resetCounter() {
+            count = 0;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            const counterElement = document.getElementById('counter');
+            counterElement.textContent = count;
+            
+            // 根据数值改变颜色
+            if (count > 0) {
+                counterElement.style.color = '#4caf50';
+            } else if (count < 0) {
+                counterElement.style.color = '#f44336';
+            } else {
+                counterElement.style.color = '#667eea';
+            }
+        }
+
+        // 文本显示功能
+        function displayText() {
+            const inputText = document.getElementById('textInput').value;
+            const displayElement = document.getElementById('displayText');
+            
+            if (inputText.trim() === '') {
+                displayElement.textContent = '请输入一些文本！';
+                displayElement.style.color = '#f44336';
+            } else {
+                displayElement.textContent = '您输入的内容是：' + inputText;
+                displayElement.style.color = '#333';
+            }
+            
+            // 清空输入框
+            document.getElementById('textInput').value = '';
+        }
+
+        // 支持回车键提交
+        document.getElementById('textInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                displayText();
+            }
+        });
+
+        // 动画功能
+        function triggerAnimation() {
+            const box = document.getElementById('animatedBox');
+            box.classList.add('rotate');
+            
+            setTimeout(() => {
+                box.classList.remove('rotate');
+            }, 500);
+        }
+
+        // 颜色变化功能
+        function changeColor(color) {
+            const colorBox = document.getElementById('colorBox');
+            const colorMap = {
+                'red': '#f44336',
+                'blue': '#2196F3',
+                'green': '#4caf50'
+            };
+            colorBox.style.backgroundColor = colorMap[color];
+        }
+
+        function randomColor() {
+            const colorBox = document.getElementById('colorBox');
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            colorBox.style.backgroundColor = randomColor;
+        }
+
+        // 实时时钟
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const dateStr = now.toLocaleDateString('zh-CN', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                weekday: 'long'
+            });
+            
+            document.getElementById('clock').innerHTML = 
+                `${dateStr}<br>${hours}:${minutes}:${seconds}`;
+        }
+
+        // 初始化时钟
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // 页面加载完成提示
+        window.addEventListener('load', function() {
+            console.log('✅ 测试页面加载完成');
+            console.log('所有功能已就绪');
+        });
+    </script>
+</body>
+</html>
